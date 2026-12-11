@@ -1,0 +1,38 @@
+name: Bug report
+description: Something failed, hung or gave a wrong result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Don't paste private code, secrets or your team's rules; describe them instead."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what happened instead. Paste error output.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: bitroot --version
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, OpenCode, Other MCP client, None (CLI only)]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: OS and repository
+      description: e.g. macOS 15, TypeScript monorepo of ~5,000 files
+  - type: textarea
+    id: doctor
+    attributes:
+      label: bitroot doctor output
+      description: Run it inside the project. Remove any paths you'd rather not share.
+      render: text

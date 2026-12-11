@@ -1,0 +1,52 @@
+name: Quick tester note
+description: One minute. What got in the way, or what worked. Usually sent from bitroot-delta.vercel.app/testers.
+title: "Tester note"
+labels: [tester-report]
+body:
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did it lag, break or get in the way?
+      options:
+        - Install
+        - Setup (bitroot setup, connecting the agent)
+        - The briefing was wrong, noisy or missing something
+        - Speed (setup, indexing or briefings felt slow)
+        - Rules and memory (adding, importing, reviewing)
+        - The agent ignored a rule anyway
+        - Docs or the website
+        - Something else
+        - Nothing, it all worked
+    validations:
+      required: true
+  - type: textarea
+    id: issues
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened. Paste errors; drag in screenshots. Don't paste private code.
+    validations:
+      required: true
+  - type: dropdown
+    id: setup_rating
+    attributes:
+      label: How easy was it to set up? (1 = gave up, 5 = no help needed)
+      options: ["1", "2", "3", "4", "5"]
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent you used most
+      options: [Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, OpenCode, Other MCP client]
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+  - type: input
+    id: company
+    attributes:
+      label: Where you work
+  - type: checkboxes
+    id: wall
+    attributes:
+      label: Tester wall
+      options:
+        - label: "List me on the tester wall at bitroot-delta.vercel.app/testers."

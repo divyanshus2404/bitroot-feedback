@@ -1,0 +1,124 @@
+name: Tester report
+description: After using Bitroot for a few days. What worked, what lagged, and your bitroot report.
+title: "Tester report: Bitroot "
+labels: [tester-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Bitroot. This takes about 5 minutes.
+        Issues are public: don't paste private code, secrets or your team's rules. Describe them instead.
+        Run `bitroot report --open` in your project to fill in the first box automatically.
+  - type: textarea
+    id: report
+    attributes:
+      label: bitroot report
+      description: Output of `bitroot report`, run in the project you tested on. Counts only, no paths, names or code.
+      placeholder: "- **Bitroot:** 0.1.0b6 on Darwin arm64, Python 3.13 …"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: bitroot --version
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent you used most
+      options: [Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, OpenCode, Other MCP client]
+    validations:
+      required: true
+  - type: checkboxes
+    id: lagging
+    attributes:
+      label: Where did it lag, break or get in the way?
+      description: Tick every stage that gave you trouble, then say what happened below.
+      options:
+        - label: Install
+        - label: Setup (bitroot setup, connecting the agent)
+        - label: The briefing was wrong, noisy or missing something
+        - label: Speed (setup, indexing or briefings felt slow)
+        - label: Rules and memory (adding, importing, reviewing)
+        - label: The agent ignored a rule anyway
+        - label: Change impact (bitroot changes)
+        - label: Docs or the website
+        - label: Nothing, it all worked
+  - type: textarea
+    id: issues
+    attributes:
+      label: What went wrong, step by step
+      description: For each ticked stage, what you did, what you expected and what happened. Paste errors.
+  - type: textarea
+    id: helped
+    attributes:
+      label: One time it helped
+      description: A concrete moment, e.g. a rule the agent followed because of the briefing. "Nothing yet" is a useful answer too.
+  - type: dropdown
+    id: setup_rating
+    attributes:
+      label: How easy was it to set up? (1 = gave up, 5 = no help needed)
+      options: ["1", "2", "3", "4", "5"]
+    validations:
+      required: true
+  - type: dropdown
+    id: briefing_rating
+    attributes:
+      label: How useful were the briefings? (1 = noise, 5 = had what the task needed)
+      options: ["1", "2", "3", "4", "5", Didn't notice them]
+    validations:
+      required: true
+  - type: dropdown
+    id: disappointed
+    attributes:
+      label: How would you feel if you could no longer use Bitroot?
+      options: [Very disappointed, Somewhat disappointed, Not disappointed]
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images in. Useful ones are a briefing in your agent, `bitroot report`, `bitroot changes`, or anything that broke. Blur private code first.
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ### Put your name on it (optional, 20 seconds)
+        > *"The first people to use a tool on real code decide what it becomes."*
+
+        Bitroot is being shaped right now by the developers who try it. A name and a workplace next to a report tell other teams it held up on real code, not just in our tests. Self-reported: no checks, no sign-ups, no extra tabs. Leave any of it blank.
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+      placeholder: Ada Lovelace
+  - type: input
+    id: company
+    attributes:
+      label: Where you work
+      description: Company, team or open-source project. "Independent" is fine.
+      placeholder: Acme Payments
+  - type: input
+    id: role
+    attributes:
+      label: Your role
+      placeholder: Staff engineer
+  - type: dropdown
+    id: team_size
+    attributes:
+      label: How many developers work in that codebase?
+      options: [Just me, 2-5, 6-20, 21-100, More than 100]
+  - type: textarea
+    id: quote
+    attributes:
+      label: Bitroot in one line
+      description: How you'd describe it to a colleague, good or bad. With your permission below, it may appear on the site with your name.
+      placeholder: It stopped my agent from ...
+  - type: checkboxes
+    id: wall
+    attributes:
+      label: Tester wall
+      options:
+        - label: "List me on the tester wall at bitroot-delta.vercel.app/testers: your GitHub handle, and if given your name, workplace, role and one-liner, plus agent, top language, repository size, days used, ratings and this report's link."
